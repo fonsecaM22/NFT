@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const API_URL =
   "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore";
 
 const SkeletonItem = () => (
+
+  
   <div
     className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
     style={{ display: "block", backgroundSize: "cover" }}
@@ -31,6 +35,15 @@ const ExploreItems = () => {
   const [currentTime, setCurrentTime] = useState(Date.now());
   const [filter, setFilter] = useState("");
   const [visibleItems, setVisibleItems] = useState(8);
+
+   useEffect(() => {
+      AOS.init({
+        duration: 1500,
+        once: false,
+        easing: "ease-in-out",
+        offset: 50,
+      });
+    }, []);
 
   useEffect(() => {
     let ignore = false;
@@ -169,7 +182,7 @@ const ExploreItems = () => {
                 </div>
               )}
 
-              <div className="nft__item_wrap">
+              <div className="nft__item_wrap" data-aos="fade-in-up" data-aos-duration="5000" data-aos-anchor-placement="top-bottom">
                 <div className="nft__item_extra">
                   <div className="nft__item_buttons">
                     <button>Buy Now</button>
@@ -196,7 +209,7 @@ const ExploreItems = () => {
                 </Link>
               </div>
 
-              <div className="nft__item_info">
+              <div className="nft__item_info" data-aos="fade-in-up" data-aos-duration="5000" data-aos-anchor-placement="top-bottom">
                 <Link to={`/item-details/${item.nftId}`}>
                   <h4>{item.title}</h4>
                 </Link>
