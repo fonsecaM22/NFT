@@ -1,10 +1,23 @@
-import React from "react";
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
 
 const LandingIntro = () => {
+
+  useEffect(() => {
+  AOS.init({
+    once: false,
+    easing: "ease-in-out",
+    offset: 50,
+  });
+}, []);
+
+
   return (
     <section id="section-intro" className="no-top no-bottom">
       <div className="container">
-        <div className="row">
+        <div className="row" data-aos="fade-in-up" data-aos-duration="1000" data-aos-anchor-placement="top-bottom">
           <div className="col-lg-4 col-md-6 mb-sm-30">
             <div className="feature-box f-boxed style-3">
               <i className="bg-color-2 i-boxed icon_wallet"></i>

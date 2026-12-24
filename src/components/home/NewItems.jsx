@@ -2,7 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Slider from "react-slick";
-
+import AOS from "aos";
+import "aos/dist/aos.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -35,11 +36,21 @@ const NextArrow = ({ className, style, onClick }) => (
   </button>
 );
 
+
+
 const NewItems = () => {
   const [newItems, setNewItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [currentTime, setCurrentTime] = useState(Date.now());
+
+  useEffect(() => {
+    AOS.init({
+      once: false,
+      easing: "ease-in-out",
+      offset: 50,
+    });
+  }, []);
 
   // Fetch NFT data
   useEffect(() => {
@@ -140,6 +151,7 @@ const NewItems = () => {
     return <p className="text-center">Error: {error}</p>;
   }
 
+
   return (
     <>
       <style>{`
@@ -193,7 +205,7 @@ const NewItems = () => {
       `}</style>
 
       <section id="section-items" className="no-bottom">
-        <div className="container">
+        <div className="container"  data-aos="fade-in-up" data-aos-duration="1000" data-aos-anchor-placement="top-bottom">
           <div className="row">
             <div className="col-lg-12">
               <div className="text-center">
