@@ -2,6 +2,8 @@
 import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import { useEffect, useState } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 
 const API_URL = "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers";
@@ -24,6 +26,14 @@ const TopSellers = () => {
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+      AOS.init({
+        once: false,
+        easing: "ease-in-out",
+        offset: 50,
+      });
+    }, []);
 
   useEffect(() => {
     const fetchSellers = async () => {
@@ -79,7 +89,7 @@ const TopSellers = () => {
         }
       `}</style>
 
-      <div className="container">
+      <div className="container" data-aos="fade-in-up" data-aos-duration="1000" data-aos-anchor-placement="top-bottom">
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">

@@ -151,8 +151,8 @@ const ExploreItems = () => {
             className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
             style={{ display: "block", backgroundSize: "cover" }}
           >
-            <div className="nft__item">
-              <div className="author_list_pp">
+            <div className="nft__item" >
+              <div className="author_list_pp" data-aos="fade-in-up" data-aos-duration="5000" data-aos-anchor-placement="top-bottom">
                 <Link
                   to={`/author/${item.authorId}`}
                   data-bs-toggle="tooltip"

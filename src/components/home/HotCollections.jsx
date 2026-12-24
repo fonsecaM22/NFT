@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Slider from "react-slick";
-
+import AOS from "aos";
+import "aos/dist/aos.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -57,6 +58,14 @@ const HotCollections = () => {
     };
 
     fetchCollections();
+  }, []);
+
+    useEffect(() => {
+    AOS.init({
+      once: false,
+      easing: "ease-in-out",
+      offset: 50,
+    });
   }, []);
 
   const settings = {
@@ -136,7 +145,7 @@ const HotCollections = () => {
         }
       `}</style>
 
-      <div className="container">
+      <div className="container"  data-aos="fade-in-up" data-aos-duration="1000" data-aos-anchor-placement="top-bottom">
         <div className="row">
           <div className="col-lg-12">
             <div className="text-center">
